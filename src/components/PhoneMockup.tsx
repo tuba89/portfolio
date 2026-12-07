@@ -252,7 +252,7 @@ export default function PhoneMockup({ className = "" }: { className?: string }) 
         {/* 3D Realistic Phone Showcase Frame */}
         <div
           onClick={() => setLightboxOpen(true)}
-          className="relative mx-auto w-58 xs:w-66 sm:w-76 md:w-82 max-w-[85vw] aspect-[1284/2778] rounded-[2.2rem] sm:rounded-[2.8rem] overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08)] bg-[#10171C] border border-(--border-subtle) cursor-zoom-in group/phone transition-transform duration-300 hover:scale-[1.015]"
+          className="relative mx-auto w-58 xs:w-66 sm:w-76 md:w-82 max-w-[85vw] aspect-1284/2778 rounded-[2.2rem] sm:rounded-[2.8rem] overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08)] bg-[#10171C] border border-(--border-subtle) cursor-zoom-in group/phone transition-transform duration-300 hover:scale-[1.015]"
           title={lang === "ar" ? "انقر للتكبير" : lang === "fr" ? "Cliquer pour agrandir" : "Click to zoom"}
         >
           <Image
@@ -323,7 +323,7 @@ export default function PhoneMockup({ className = "" }: { className?: string }) 
             </button>
 
             {/* Lightbox Image Container */}
-            <div className="relative w-full aspect-[1284/2778] max-h-[82vh] rounded-[2rem] overflow-hidden shadow-2xl border border-white/10">
+            <div className="relative w-full aspect-1284/2778 max-h-[82vh] rounded-4xl overflow-hidden shadow-2xl border border-white/10">
               <Image
                 src={current.src}
                 alt={localized.title}

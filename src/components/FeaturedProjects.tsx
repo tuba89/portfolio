@@ -212,7 +212,7 @@ export default function FeaturedProjects() {
                     </div>
                   ) : assets?.diagramSvg ? (
                     /* High-Fidelity SVG Architecture Diagram */
-                    <div className="relative w-full aspect-[1000/560] rounded-2xl overflow-hidden border border-(--border-subtle) shadow-md bg-[#10171C] group">
+                    <div className="relative w-full aspect-1000/560 rounded-2xl overflow-hidden border border-(--border-subtle) shadow-md bg-[#10171C] group">
                       <Image
                         src={assets.diagramSvg}
                         alt={altText}
@@ -224,7 +224,7 @@ export default function FeaturedProjects() {
                         href={assets.diagramSvg}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="absolute bottom-3 end-3 px-2.5 py-1.5 rounded-lg bg-black/70 text-white/90 hover:text-white hover:bg-black/90 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity text-[11px] flex items-center gap-1.5 border border-white/10"
+                        className="absolute bottom-3 inset-e-3 px-2.5 py-1.5 rounded-lg bg-black/70 text-white/90 hover:text-white hover:bg-black/90 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity text-[11px] flex items-center gap-1.5 border border-white/10"
                         title={lang === "ar" ? "عرض المخطط بالحجم الكامل" : lang === "fr" ? "Voir le diagramme complet" : "View Full Diagram"}
                       >
                         <Maximize2 className="w-3.5 h-3.5" />
