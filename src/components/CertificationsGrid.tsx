@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ExternalLink, FileText, ShieldCheck, Eye } from "lucide-react";
+import { ExternalLink, FileText, ShieldCheck, Eye, Calendar } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { CERTIFICATE_ASSETS } from "@/data/portfolioAssets";
 import CertificateLightbox, { LightboxDoc } from "./CertificateLightbox";
@@ -96,44 +96,39 @@ export default function CertificationsGrid() {
                       />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium backdrop-blur-xs gap-1.5">
                         <Eye className="w-4 h-4" />
-                        <span>View Document</span>
+                        <span>{t.credentials.viewDoc}</span>
                       </div>
                     </div>
                   )}
 
-                  {/* Top Bar with Category, Date, and Issuer Logo */}
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-medium editorial-badge">
+                  {/* Top Bar: Clean 2-slot row (Category Pill + Issuer Chip) - never cramped or tall */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold editorial-badge whitespace-nowrap leading-normal">
                       {cert.categoryLabel}
                     </span>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[11px] text-(--text-muted) font-normal">
-                        {cert.date}
-                      </span>
-                      {asset?.issuerLogo && (
-                        <IssuerChip
-                          issuerKey={asset.issuerLogo}
-                          displayName={
-                            asset.issuerLogo === "kaggle"
-                              ? "Kaggle"
-                              : asset.issuerLogo === "google"
-                              ? "Google"
-                              : asset.issuerLogo === "cisco"
-                              ? "Cisco"
-                              : asset.issuerLogo === "deloitte"
-                              ? "Deloitte"
-                              : asset.issuerLogo === "codecademy"
-                              ? "Codecademy"
-                              : asset.issuerLogo === "dizzitup"
-                              ? "DizzitUp"
-                              : asset.issuerLogo
-                          }
-                        />
-                      )}
-                    </div>
+                    {asset?.issuerLogo && (
+                      <IssuerChip
+                        issuerKey={asset.issuerLogo}
+                        displayName={
+                          asset.issuerLogo === "kaggle"
+                            ? "Kaggle"
+                            : asset.issuerLogo === "google"
+                            ? "Google"
+                            : asset.issuerLogo === "cisco"
+                            ? "Cisco"
+                            : asset.issuerLogo === "deloitte"
+                            ? "Deloitte"
+                            : asset.issuerLogo === "codecademy"
+                            ? "Codecademy"
+                            : asset.issuerLogo === "dizzitup"
+                            ? "DizzitUp"
+                            : asset.issuerLogo
+                        }
+                      />
+                    )}
                   </div>
 
-                  <h3 className="text-sm font-semibold text-(--text-primary) line-clamp-2 mb-1">
+                  <h3 className="text-sm font-semibold text-(--text-primary) leading-snug line-clamp-2 mb-1">
                     {cert.name}
                   </h3>
                   <p className="text-xs text-(--accent-peach) mb-2 font-normal">
@@ -147,7 +142,7 @@ export default function CertificationsGrid() {
                   )}
                 </div>
 
-                <div className="pt-2.5 border-t border-(--border-subtle) flex items-center justify-between">
+                <div className="pt-3 mt-1 border-t border-(--border-subtle) flex flex-wrap items-center justify-between gap-2">
                   {cert.assetPath ? (
                     <button
                       onClick={() =>
@@ -161,9 +156,9 @@ export default function CertificationsGrid() {
                           credentialId: cert.credentialId,
                         })
                       }
-                      className="inline-flex items-center gap-1.5 text-xs text-(--accent-peach) hover:underline font-medium cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs text-(--accent-peach) hover:underline font-medium cursor-pointer whitespace-nowrap"
                     >
-                      <FileText className="w-3.5 h-3.5" />
+                      <FileText className="w-3.5 h-3.5 shrink-0" />
                       <span>{t.credentials.viewDoc}</span>
                     </button>
                   ) : cert.verifyUrl ? (
@@ -171,9 +166,9 @@ export default function CertificationsGrid() {
                       href={cert.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-(--accent-peach) hover:underline font-medium"
+                      className="inline-flex items-center gap-1.5 text-xs text-(--accent-peach) hover:underline font-medium whitespace-nowrap"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                       <span>{t.credentials.verify}</span>
                     </a>
                   ) : (
@@ -181,6 +176,11 @@ export default function CertificationsGrid() {
                       {t.credentials.verifiedFallback}
                     </span>
                   )}
+
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-(--text-muted) whitespace-nowrap">
+                    <Calendar className="w-3 h-3 opacity-70 shrink-0" />
+                    <span>{cert.date}</span>
+                  </span>
                 </div>
               </div>
             );

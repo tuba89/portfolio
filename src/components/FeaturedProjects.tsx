@@ -54,106 +54,115 @@ export default function FeaturedProjects() {
                 {/* Subtle top accent line */}
                 <div className="absolute top-0 left-0 right-0 h-0.5 bg-linear-to-r from-(--accent-peach) via-amber-500/50 to-sky-500/50 opacity-70" />
 
-                {/* Card Header */}
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3.5 pb-4 sm:pb-5 border-b border-(--border-subtle)">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                      <span className="text-[10px] sm:text-[11px] font-mono text-(--accent-peach) uppercase tracking-wider font-semibold">
-                        0{idx + 1} - {project.category}
+                {/* Card Header: Structured two-tier editorial layout (never crushes title/badge) */}
+                <div className="flex flex-col gap-3.5 pb-4 sm:pb-5 border-b border-(--border-subtle)">
+                  {/* Tier 1: Index/Category + Status Badge + Title/Subtitle */}
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-2">
+                      <span className="text-[11px] font-mono text-(--accent-peach) uppercase tracking-wider font-semibold whitespace-nowrap">
+                        0{idx + 1} · {project.category}
                       </span>
                       {project.badge && (
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-medium editorial-badge">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium editorial-badge leading-snug max-w-full">
                           {project.badge}
                         </span>
                       )}
                     </div>
-                    <h3 className="text-lg sm:2xl font-semibold text-(--text-primary) tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-semibold text-(--text-primary) tracking-tight leading-snug">
                       <bdi>{project.title}</bdi>
                     </h3>
-                    <p className="text-xs sm:text-sm font-medium text-(--text-secondary) mt-0.5">
+                    <p className="text-xs sm:text-sm font-medium text-(--text-secondary) mt-1 leading-relaxed max-w-3xl">
                       {project.subtitle}
                     </p>
                   </div>
 
-                  {/* Action links */}
-                  <div className="flex flex-wrap items-center gap-2 shrink-0 pt-1">
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary py-1.5! px-3! text-xs font-medium"
-                      >
-                        <ColoredGithubIcon size={16} />
-                        <span>{t.projects.codeBtn}</span>
-                      </a>
-                    )}
-                    {project.writeupUrl && (
-                      <a
-                        href={project.writeupUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary py-1.5! px-3! text-xs font-medium"
-                        title={t.projects.writeupBtn}
-                      >
-                        <FileText className="w-3.5 h-3.5 text-amber-500" />
-                        <span>{t.projects.writeupBtn}</span>
-                      </a>
-                    )}
-                    {project.notebookUrl && (
-                      <a
-                        href={project.notebookUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary py-1.5! px-3! text-xs font-medium"
-                        title={t.projects.notebookBtn}
-                      >
-                        <SiKaggle className="w-3.5 h-3.5 text-sky-500" />
-                        <span>{t.projects.notebookBtn}</span>
-                      </a>
-                    )}
-                    {project.blogUrl && (
-                      <a
-                        href={project.blogUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary py-1.5! px-3! text-xs font-medium"
-                        title={t.projects.blogBtn}
-                      >
-                        <SiMedium className="w-3.5 h-3.5 text-emerald-500" />
-                        <span>{t.projects.blogBtn}</span>
-                      </a>
-                    )}
-                    {project.videoUrl && (
-                      <a
-                        href={project.videoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary py-1.5! px-3! text-xs font-medium"
-                        title={t.projects.videoBtn}
-                      >
-                        <SiYoutube className="w-3.5 h-3.5 text-rose-500" />
-                        <span>{t.projects.videoBtn}</span>
-                      </a>
-                    )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-primary py-1.5! px-3! text-xs font-medium"
-                      >
-                        <span>{t.projects.liveBtn}</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                    {project.isPrivateRepo && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border border-(--border-subtle) bg-(--bg-surface) text-(--text-muted)">
-                        <Lock className="w-3 h-3 text-(--accent-peach)" />
-                        <span>{t.projects.privateRepoBadge}</span>
-                      </span>
-                    )}
-                  </div>
+                  {/* Tier 2: Action Links Toolbar (cleanly aligned, zero collision in EN/FR/AR & mobile) */}
+                  {(project.githubUrl ||
+                    project.writeupUrl ||
+                    project.notebookUrl ||
+                    project.blogUrl ||
+                    project.videoUrl ||
+                    project.liveUrl ||
+                    project.isPrivateRepo) && (
+                    <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-primary py-1.5! px-3! rounded-lg! text-xs font-medium whitespace-nowrap"
+                        >
+                          <span>{t.projects.liveBtn}</span>
+                          <ExternalLink className="w-3 h-3 shrink-0" />
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-secondary py-1.5! px-3! rounded-lg! text-xs font-medium whitespace-nowrap"
+                        >
+                          <ColoredGithubIcon size={15} />
+                          <span>{t.projects.codeBtn}</span>
+                        </a>
+                      )}
+                      {project.writeupUrl && (
+                        <a
+                          href={project.writeupUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-secondary py-1.5! px-3! rounded-lg! text-xs font-medium whitespace-nowrap"
+                          title={t.projects.writeupBtn}
+                        >
+                          <FileText className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                          <span>{t.projects.writeupBtn}</span>
+                        </a>
+                      )}
+                      {project.notebookUrl && (
+                        <a
+                          href={project.notebookUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-secondary py-1.5! px-3! rounded-lg! text-xs font-medium whitespace-nowrap"
+                          title={t.projects.notebookBtn}
+                        >
+                          <SiKaggle className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                          <span>{t.projects.notebookBtn}</span>
+                        </a>
+                      )}
+                      {project.blogUrl && (
+                        <a
+                          href={project.blogUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-secondary py-1.5! px-3! rounded-lg! text-xs font-medium whitespace-nowrap"
+                          title={t.projects.blogBtn}
+                        >
+                          <SiMedium className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                          <span>{t.projects.blogBtn}</span>
+                        </a>
+                      )}
+                      {project.videoUrl && (
+                        <a
+                          href={project.videoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-secondary py-1.5! px-3! rounded-lg! text-xs font-medium whitespace-nowrap"
+                          title={t.projects.videoBtn}
+                        >
+                          <SiYoutube className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+                          <span>{t.projects.videoBtn}</span>
+                        </a>
+                      )}
+                      {project.isPrivateRepo && (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-(--border-subtle) bg-(--bg-page)/60 text-(--text-muted) whitespace-nowrap">
+                          <Lock className="w-3 h-3 text-(--accent-peach) shrink-0" />
+                          <span>{t.projects.privateRepoBadge}</span>
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* Visual Asset Slot (Real Screenshot / Architecture Diagram / Mobile Frame) */}
@@ -181,10 +190,10 @@ export default function FeaturedProjects() {
                             href={assets.diagramSvg}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[10px] text-(--accent-peach) hover:underline flex items-center gap-1 font-mono"
+                            className="text-[10px] text-(--accent-peach) hover:underline flex items-center gap-1 font-mono whitespace-nowrap"
                           >
-                            <span>Arch Diagram</span>
-                            <ExternalLink className="w-2.5 h-2.5" />
+                            <span>{lang === "ar" ? "المخطط" : lang === "fr" ? "Diagramme" : "Arch Diagram"}</span>
+                            <ExternalLink className="w-2.5 h-2.5 shrink-0" />
                           </a>
                         ) : (
                           <div className="w-8" />
@@ -203,23 +212,23 @@ export default function FeaturedProjects() {
                     </div>
                   ) : assets?.diagramSvg ? (
                     /* High-Fidelity SVG Architecture Diagram */
-                    <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-(--border-subtle) shadow-md group">
+                    <div className="relative w-full aspect-[1000/560] rounded-2xl overflow-hidden border border-(--border-subtle) shadow-md bg-[#10171C] group">
                       <Image
                         src={assets.diagramSvg}
                         alt={altText}
                         fill
                         sizes="(max-width: 1024px) 100vw, 900px"
-                        className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.01]"
+                        className="object-contain transition-transform duration-300 group-hover:scale-[1.01]"
                       />
                       <a
                         href={assets.diagramSvg}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="absolute bottom-3 right-3 p-1.5 rounded-lg bg-black/60 text-white/80 hover:text-white hover:bg-black/90 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity text-[11px] flex items-center gap-1.5"
-                        title="View Full Diagram"
+                        className="absolute bottom-3 end-3 px-2.5 py-1.5 rounded-lg bg-black/70 text-white/90 hover:text-white hover:bg-black/90 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity text-[11px] flex items-center gap-1.5 border border-white/10"
+                        title={lang === "ar" ? "عرض المخطط بالحجم الكامل" : lang === "fr" ? "Voir le diagramme complet" : "View Full Diagram"}
                       >
                         <Maximize2 className="w-3.5 h-3.5" />
-                        <span>Full Diagram</span>
+                        <span>{lang === "ar" ? "عرض كامل" : lang === "fr" ? "Plein écran" : "Full Diagram"}</span>
                       </a>
                     </div>
                   ) : null}

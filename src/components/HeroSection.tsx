@@ -120,51 +120,51 @@ export default function HeroSection() {
         </div>
 
         {/* Clean, spacious metrics in 2 cols on mobile */}
-        <div className="mt-10 sm:mt-16 pt-7 sm:pt-10 border-t border-(--border-subtle) grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
+        <div className="mt-10 sm:mt-16 pt-7 sm:pt-10 border-t border-(--border-subtle) grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8">
           <div className="flex flex-col min-w-0">
-            <span className="text-xl sm:text-2xl font-bold text-(--accent-peach) tracking-tight truncate">
+            <span className="text-lg sm:text-2xl font-bold text-(--accent-peach) tracking-tight leading-snug">
               {t.personal.stats.kaggle.value}
             </span>
-            <span className="text-xs sm:text-sm font-medium text-(--text-primary) mt-1 truncate">
+            <span className="text-xs sm:text-sm font-medium text-(--text-primary) mt-1 leading-snug">
               {t.personal.stats.kaggle.label}
             </span>
-            <span className="text-[10px] sm:text-xs text-(--text-muted) mt-0.5 truncate">
+            <span className="text-[11px] sm:text-xs text-(--text-muted) mt-0.5 leading-snug">
               {t.personal.stats.kaggle.note}
             </span>
           </div>
 
           <div className="flex flex-col min-w-0">
-            <span className="text-xl sm:text-2xl font-bold text-(--accent-peach) tracking-tight truncate">
+            <span className="text-lg sm:text-2xl font-bold text-(--accent-peach) tracking-tight leading-snug">
               {t.personal.stats.uopeople.value}
             </span>
-            <span className="text-xs sm:text-sm font-medium text-(--text-primary) mt-1 truncate">
+            <span className="text-xs sm:text-sm font-medium text-(--text-primary) mt-1 leading-snug">
               {t.personal.stats.uopeople.label}
             </span>
-            <span className="text-[10px] sm:text-xs text-(--text-muted) mt-0.5 truncate">
+            <span className="text-[11px] sm:text-xs text-(--text-muted) mt-0.5 leading-snug">
               {t.personal.stats.uopeople.note}
             </span>
           </div>
 
           <div className="flex flex-col min-w-0">
-            <span className="text-xl sm:text-2xl font-bold text-(--accent-peach) tracking-tight truncate">
+            <span className="text-lg sm:text-2xl font-bold text-(--accent-peach) tracking-tight leading-snug">
               {t.personal.stats.fintech.value}
             </span>
-            <span className="text-xs sm:text-sm font-medium text-(--text-primary) mt-1 truncate">
+            <span className="text-xs sm:text-sm font-medium text-(--text-primary) mt-1 leading-snug">
               {t.personal.stats.fintech.label}
             </span>
-            <span className="text-[10px] sm:text-xs text-(--text-muted) mt-0.5 truncate">
+            <span className="text-[11px] sm:text-xs text-(--text-muted) mt-0.5 leading-snug">
               {t.personal.stats.fintech.note}
             </span>
           </div>
 
           <div className="flex flex-col min-w-0">
-            <span className="text-xl sm:text-2xl font-bold text-(--accent-peach) tracking-tight truncate">
+            <span className="text-lg sm:text-2xl font-bold text-(--accent-peach) tracking-tight leading-snug">
               {t.personal.stats.genai.value}
             </span>
-            <span className="text-xs sm:text-sm font-medium text-(--text-primary) mt-1 truncate">
+            <span className="text-xs sm:text-sm font-medium text-(--text-primary) mt-1 leading-snug">
               {t.personal.stats.genai.label}
             </span>
-            <span className="text-[10px] sm:text-xs text-(--text-muted) mt-0.5 truncate">
+            <span className="text-[11px] sm:text-xs text-(--text-muted) mt-0.5 leading-snug">
               {t.personal.stats.genai.note}
             </span>
           </div>

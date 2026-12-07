@@ -514,7 +514,7 @@ export default function AiAssistant() {
             <div className="relative flex items-center group">
               <div
                 onClick={() => setIsOpen(true)}
-                className="relative flex items-center gap-2.5 pl-3.5 pr-2 sm:pl-4 sm:pr-2.5 py-2.5 sm:py-3 rounded-full bg-(--bg-surface) border border-(--accent-peach)/40 text-(--text-primary) shadow-xl hover:shadow-2xl hover:border-(--accent-peach) hover:scale-102 active:scale-98 transition-all duration-200 cursor-pointer overflow-hidden backdrop-blur-md"
+                className="relative flex items-center gap-2.5 ps-3.5 pe-2 sm:ps-4 sm:pe-2.5 py-2.5 sm:py-3 rounded-full bg-(--bg-surface) border border-(--accent-peach)/40 text-(--text-primary) shadow-xl hover:shadow-2xl hover:border-(--accent-peach) hover:scale-102 active:scale-98 transition-all duration-200 cursor-pointer overflow-hidden backdrop-blur-md"
                 role="button"
                 tabIndex={0}
                 aria-label={labels.fabTitle}
@@ -531,7 +531,7 @@ export default function AiAssistant() {
                   <Sparkles className="w-4 h-4 animate-pulse" />
                 </div>
 
-                <div className="relative flex flex-col items-start text-start mr-1">
+                <div className="relative flex flex-col items-start text-start me-1">
                   <span className="text-xs font-semibold text-(--text-primary) flex items-center gap-1.5 leading-tight">
                     <span>{labels.fabShort}</span>
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />

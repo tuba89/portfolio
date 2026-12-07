@@ -52,7 +52,7 @@ export default function CertificateLightbox({ doc, onClose }: CertificateLightbo
       >
         {/* Header */}
         <div className="flex items-center justify-between p-4 sm:p-5 border-b border-(--border-subtle) bg-(--bg-surface)">
-          <div className="min-w-0 pr-4">
+          <div className="min-w-0 pe-4">
             <div className="flex items-center gap-2 mb-1">
               <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
               <span className="text-[11px] font-mono text-(--accent-peach) font-semibold uppercase tracking-wider">
@@ -157,7 +157,7 @@ export default function CertificateLightbox({ doc, onClose }: CertificateLightbo
         </div>
 
         {/* Footer Actions */}
-        <div className="p-3.5 sm:p-4 border-t border-(--border-subtle) bg-(--bg-surface) flex items-center justify-between text-xs">
+        <div className="p-3.5 sm:p-4 border-t border-(--border-subtle) bg-(--bg-surface) flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="text-[11px] text-(--text-muted) truncate max-w-60 sm:max-w-md">
             {doc.credentialId && `Verification ID: ${doc.credentialId}`}
           </span>

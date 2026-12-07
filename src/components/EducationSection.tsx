@@ -9,7 +9,7 @@ import { EDUCATION_ASSETS } from "@/data/portfolioAssets";
 import CertificateLightbox, { LightboxDoc } from "./CertificateLightbox";
 
 export default function EducationSection() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [activeDoc, setActiveDoc] = useState<LightboxDoc | null>(null);
 
   return (
@@ -47,10 +47,16 @@ export default function EducationSection() {
                           )}
                         </div>
                         <span className="text-[11px] font-medium truncate text-(--text-primary)">
-                          {asset?.logo === "uopeople" ? "University of the People" : "Université d'Oran"}
+                          {asset?.logo === "uopeople"
+                            ? lang === "ar"
+                              ? "جامعة الشعب (UoPeople)"
+                              : "University of the People"
+                            : lang === "ar"
+                            ? "جامعة وهران"
+                            : "Université d'Oran"}
                         </span>
                       </div>
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold editorial-badge shrink-0">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold editorial-badge shrink-0 whitespace-nowrap">
                         {edu.grade}
                       </span>
                     </div>
@@ -101,8 +107,8 @@ export default function EducationSection() {
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-contain p-2 group-hover:scale-105 transition-transform duration-200"
                       />
-                      <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium backdrop-blur-xs">
-                        <span>Click to view document</span>
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium backdrop-blur-xs">
+                        <span>{t.credentials.viewDoc}</span>
                       </div>
                     </div>
                   )}

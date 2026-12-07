@@ -61,6 +61,18 @@ html[dir="rtl"] body,
   letter-spacing: 0;
 }
 
+/* Keep Arabic letters properly connected on monospace & tracked badges/dates */
+html[dir="rtl"] .font-mono,
+[dir="rtl"] .font-mono {
+  font-family: var(--font-arabic), "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  letter-spacing: 0;
+}
+html[dir="rtl"] .tracking-wider,
+html[dir="rtl"] .tracking-tight,
+html[dir="rtl"] .editorial-badge {
+  letter-spacing: 0;
+}
+
 /* Custom editorial scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -82,7 +94,6 @@ html[dir="rtl"] body,
   background-color: var(--header-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  position: relative;
 }
 
 /* 3D Modern Subtle Gradient Divider for Header & Footer */

@@ -243,7 +243,7 @@ export default function PhoneMockup({ className = "" }: { className?: string }) 
           onClick={goToPrev}
           aria-label="Previous mobile screen"
           className={`absolute ${
-            isRtl ? "-right-3 sm:-right-6" : "-left-3 sm:-left-6"
+            isRtl ? "right-1 sm:-right-6" : "left-1 sm:-left-6"
           } z-20 p-2 sm:p-2.5 rounded-full bg-(--bg-surface-elevated)/90 hover:bg-(--accent-peach) text-(--text-secondary) hover:text-white border border-(--border-strong) shadow-lg backdrop-blur-md transition-all cursor-pointer hover:scale-110 active:scale-95`}
         >
           <ChevronLeft className={`w-4 h-4 sm:w-5 sm:h-5 ${isRtl ? "rotate-180" : ""}`} />
@@ -253,7 +253,7 @@ export default function PhoneMockup({ className = "" }: { className?: string }) 
         <div
           onClick={() => setLightboxOpen(true)}
           className="relative mx-auto w-58 xs:w-66 sm:w-76 md:w-82 max-w-[85vw] aspect-[1284/2778] rounded-[2.2rem] sm:rounded-[2.8rem] overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08)] bg-[#10171C] border border-(--border-subtle) cursor-zoom-in group/phone transition-transform duration-300 hover:scale-[1.015]"
-          title="Click to zoom and view full resolution screenshot"
+          title={lang === "ar" ? "انقر للتكبير" : lang === "fr" ? "Cliquer pour agrandir" : "Click to zoom"}
         >
           <Image
             key={current.id}
@@ -266,9 +266,9 @@ export default function PhoneMockup({ className = "" }: { className?: string }) 
           />
 
           {/* Hover Zoom Overlay Pill */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-medium opacity-0 group-hover/phone:opacity-100 transition-opacity flex items-center gap-1.5 shadow-md pointer-events-none">
-            <Maximize2 className="w-3.5 h-3.5 text-(--accent-peach)" />
-            <span>Click to zoom</span>
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-medium opacity-0 group-hover/phone:opacity-100 transition-opacity flex items-center gap-1.5 shadow-md pointer-events-none whitespace-nowrap">
+            <Maximize2 className="w-3.5 h-3.5 text-(--accent-peach) shrink-0" />
+            <span>{lang === "ar" ? "تكبير الصورة" : lang === "fr" ? "Agrandir" : "Click to zoom"}</span>
           </div>
         </div>
 
@@ -276,7 +276,7 @@ export default function PhoneMockup({ className = "" }: { className?: string }) 
           onClick={goToNext}
           aria-label="Next mobile screen"
           className={`absolute ${
-            isRtl ? "-left-3 sm:-left-6" : "-right-3 sm:-right-6"
+            isRtl ? "left-1 sm:-left-6" : "right-1 sm:-right-6"
           } z-20 p-2 sm:p-2.5 rounded-full bg-(--bg-surface-elevated)/90 hover:bg-(--accent-peach) text-(--text-secondary) hover:text-white border border-(--border-strong) shadow-lg backdrop-blur-md transition-all cursor-pointer hover:scale-110 active:scale-95`}
         >
           <ChevronRight className={`w-4 h-4 sm:w-5 sm:h-5 ${isRtl ? "rotate-180" : ""}`} />

@@ -12,7 +12,15 @@ import { useLanguage } from "@/context/LanguageContext";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+
+  const askAiShort = lang === "ar" ? "اسأل الذكاء" : lang === "fr" ? "Copilote IA" : "Ask AI";
+  const askAiFull =
+    lang === "ar"
+      ? "اسأل مساعد آسيا الذكي (Gemini)"
+      : lang === "fr"
+      ? "Consulter le Copilote IA (Gemini)"
+      : "Ask Assia's AI Copilot (Gemini)";
 
   const toggleMobileMenu = () => setMobileMenuOpen(!mobileMenuOpen);
   const closeMobileMenu = () => setMobileMenuOpen(false);
@@ -135,11 +143,11 @@ export default function Navbar() {
           {/* Ask AI Trigger Button */}
           <button
             onClick={() => window.dispatchEvent(new CustomEvent("open-ai-assistant"))}
-            className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-(--accent-peach)/40 bg-(--accent-peach-light) text-(--accent-peach) hover:bg-(--accent-peach) hover:text-white transition-all text-xs font-semibold cursor-pointer shadow-xs"
-            title="Ask Assia's AI Copilot"
+            className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-(--accent-peach)/40 bg-(--accent-peach-light) text-(--accent-peach) hover:bg-(--accent-peach) hover:text-white transition-all text-xs font-semibold cursor-pointer shadow-xs whitespace-nowrap"
+            title={askAiFull}
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Ask AI</span>
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <span>{askAiShort}</span>
           </button>
 
           {/* Language Switcher */}
@@ -218,8 +226,8 @@ export default function Navbar() {
                 }}
                 className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-(--accent-peach)/40 bg-(--accent-peach-light) text-(--accent-peach) font-semibold text-xs transition-all cursor-pointer shadow-xs"
               >
-                <Sparkles className="w-4 h-4 text-(--accent-peach)" />
-                <span>Ask Assia&apos;s AI Copilot (Gemini)</span>
+                <Sparkles className="w-4 h-4 text-(--accent-peach) shrink-0" />
+                <span>{askAiFull}</span>
               </button>
 
               <a

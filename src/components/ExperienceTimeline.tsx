@@ -70,7 +70,7 @@ export default function ExperienceTimeline() {
                       </div>
                     </div>
 
-                    <div className={`flex flex-col sm:items-end gap-1 text-xs text-(--text-muted) font-normal shrink-0 ${isRtl ? "sm:items-start" : ""}`}>
+                    <div className="flex flex-col sm:items-end gap-1 text-xs text-(--text-muted) font-normal shrink-0">
                       <div className="flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-(--accent-peach) shrink-0" />
                         <span>{exp.period}</span>
